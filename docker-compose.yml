@@ -1,4 +1,14 @@
  services: 
+  mqtt_broker: 
+    image: eclipse-mosquitto 
+    container_name: mqtt_mosquitto  
+    ports:
+       - "1883:1883"
+       - "9005:9005"
+    volumes: 
+      - ./ VolumesMosquitto/config:/mosquitto/config 
+      - ./ VolumesMosquitto/data:/mosquitto/data 
+      - ./ VolumesMosquitto/log:/mosquitto/log 
   mqtt_clientweb:
      image: emqx/mqttx-web
      container_name: mqtt_mqttx-web
@@ -6,13 +16,3 @@
        - mqtt_broker
      ports:
        - "8082:80"
-  mqtt_broker: 
-    image: eclipse-mosquitto 
-    container_name: mqtt_mosquitto 
-    ports: 
-      - "1883:1883" 
-    volumes: 
-      - ./ VolumesMosquitto/config:/mosquitto/config 
-      - ./ VolumesMosquitto/data:/mosquitto/data 
-      - ./ VolumesMosquitto/log:/mosquitto/log 
-      
