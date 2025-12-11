@@ -16,18 +16,23 @@ services:
        - mqtt_broker
      ports:
        - "8082:80"
-  portainer:
-     image: portainer/portainer-ce:alpine
-     container_name: portainer
-     command:
-       - -H
-       - unix:///var/run/docker.sock
-     ports:
+  portainer: 
+    image: portainer/portainer-ce:alpine 
+    container_name: mqtt_portainer 
+    command: -H unix:///var/run/docker.sock 
+    ports:
        - "8083:9000"
-     volumes:
-       - /var/run/docker.sock:/var/run/docker.sock
-       - portainer_data:/data
-     restart: always
-
-volumes:
-     portainer_data:
+    volumes: 
+      - "/var/run/docker.sock:/var/run/docker.sock" 
+      - "portainer_data:/data" 
+    restart: always 
+  mqtt_logger: 
+      image: eclipse-mosquitto 
+      depends_on: 
+        - mqtt_broker 
+      entrypoint: > 
+        sh -c 'sleep 2 && mosquitto_sub -h mqtt_broker -t "#" -v >> /mosquitto/log/messages.log' 
+      volumes: 
+        - ./VolumesMosquitto/log:/mosquitto/log
+volumes: 
+  portainer_data: 
